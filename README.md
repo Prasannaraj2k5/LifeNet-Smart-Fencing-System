@@ -14,6 +14,7 @@ The system dynamically adjusts its response based on the classification of the d
 ## ✨ Key Features
 
 - **🧠 AI Object Detection**: Integrates with Roboflow and ESP32-CAM to identify specific animals or humans.
+- **📱 Telegram Alerts**: Instantly sends critical threat notifications, including captured images and GPS location data, directly to your phone.
 - **🌡️ Environmental Monitoring**: Tracks temperature, humidity, and gas levels using DHT11 and MQ-135 sensors.
 - **⚡ Dynamic Threat Assessment**: Automatically adjusts the threat level and "virtual" fence voltage or deterrent intensity based on the severity of the threat.
 - **🚨 Automated Deterrents**: Triggers relays for buzzers, sirens, warning lights, or sprinklers when threats are classified as critical.
@@ -27,6 +28,7 @@ The system dynamically adjusts its response based on the classification of the d
 - **Hardware:** ESP32, ESP32-CAM
 - **Sensors:** DHT11 (Temp/Humidity), MQ-135 (Gas), Motion Sensor
 - **Output:** OLED Display (I2C), 4-Channel Relay Module
+- **Integrations:** Telegram API (for notifications)
 
 ## 🚀 Getting Started
 
