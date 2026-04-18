@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Fencing Dashboard</title>
+    <!-- Use Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/styles.css">
+    <!-- TensorFlow.js and COCO-SSD -->
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/coco-ssd"></script>
+</head>
+<body>
+    <div class="dashboard-container">
+        <header class="header">
+            <h1>Edge AI Smart Fencing</h1>
+            <div class="status-badge" id="system-status">SYSTEM ACTIVE</div>
+        </header>
+
+        <main class="main-grid">
+            <!-- Left Column: Video and Controls -->
+            <div class="left-col">
+                <section class="card video-card">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+                        <h2 style="margin: 0;">Live Camera Feed</h2>
+                        <div class="camera-toggle-group">
+                            <button id="btn-esp32" class="btn active" style="padding: 5px 10px; border-radius: 6px; cursor: pointer; border: 1px solid #3b82f6; background: #3b82f6; color: white;">ESP32-CAM</button>
+                            <button id="btn-webcam" class="btn" style="padding: 5px 10px; border-radius: 6px; cursor: pointer; border: 1px solid #3b82f6; background: transparent; color: #3b82f6;">Webcam</button>
+                        </div>
+                    </div>
+                    <div class="video-wrapper" style="position: relative;">
+                        <!-- Live stream elements -->
+                        <img id="esp32-stream" src="/video_feed" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 12px; background: #000;" onerror="document.getElementById('camera-fallback').style.display='block'; this.style.display='none';">
+                        <video id="webcam-stream" autoplay playsinline muted style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 12px; background: #000; display: none;"></video>
+                        
+                        <!-- AI Inference Overlay Canvas -->
+                        <canvas id="ai-canvas" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border-radius: 12px; pointer-events: none; z-index: 10;"></canvas>
+
+                        <div id="camera-fallback" style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); color: #94a3b8; font-size: 14px; text-align: center; display: none; z-index: 20;">
+                            📷 Camera busy or offline<br>
+                            <small>Close other camera tabs and refresh</small><br>
+                        </div>
+                        <div class="camera-overlay" style="z-index: 20;">
+                            <span class="rec-indicator"></span> REC
+                        </div>
+                    </div>
+                </section>
+
+                <section class="card control-card">
+                    <h2>Deterrent Controls</h2>
+                    <div class="controls-grid">
+                        <div class="control-item">
+                            <span>Buzzer Alarm</span>
+                            <label class="switch">
+                                <input type="checkbox" id="buzzer-toggle">
+                                <span class="slider round"></span>
+                            </label>
+                        </div>
+                        <div class="control-item">
+                            <span>Relay (Sprinkler/Lights)</span>
+                            <label class="switch">
+                                <input type="checkbox" id="relay-toggle">
+                                <span class="slider round"></span>
+                            </label>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Right Column: Sensors and Assessment -->
+            <div class="right-col">
+                <section class="card threat-card" id="threat-section">
+                    <h2>Threat Assessment</h2>
+                    <div class="threat-level-value" id="threat-level-text">SAFE</div>
+                    <div class="progress-bar-container">
+                        <div class="progress-bar" id="threat-bar"></div>
+                    </div>
+                    <div class="threat-score-number"><span id="threat-score-val">0</span>/100</div>
+                </section>
+
+                <section class="card detection-card">
+                    <h2>AI Detection & Fence State</h2>
+                    <div class="detection-info">
+                        <div class="detect-item">
+                            <span class="label">Identified Object:</span>
+                            <span class="value" id="ai-detect-val">None</span>
+                        </div>
+                        <div class="detect-item">
+                            <span class="label">Fence Voltage Pulse:</span>
+                            <span class="value glow-value" id="voltage-val">Low</span>
+                            <small class="helper-text">(Auto-adjusts based on detected animal)</small>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="sensor-grid">
+                    <div class="card sensor-card box-temp">
+                        <div class="sensor-icon">🌡️</div>
+                        <div class="sensor-title">Temperature</div>
+                        <div class="sensor-value"><span id="temp-val">--</span> °C</div>
+                    </div>
+                    <div class="card sensor-card box-gas">
+                        <div class="sensor-icon">☁️</div>
+                        <div class="sensor-title">Air Quality (Gas)</div>
+                        <div class="sensor-value"><span id="gas-val">--</span> ppm</div>
+                    </div>
+                    <div class="card sensor-card box-motion">
+                        <div class="sensor-icon">🏃</div>
+                        <div class="sensor-title">Motion Detected</div>
+                        <div class="sensor-value"><span id="motion-val">No</span></div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+    
+    <script src="/static/js/app.js"></script>
+</body>
+</html>
